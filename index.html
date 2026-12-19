@@ -1,0 +1,382 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lokesh Kasaraboina SOC portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A 3D cybersecurity portfolio for a SOC analyst and team lead. A stylised presenter walks through the work beside a glowing 3D keyboard while a simulated attack feed hits a shield. Sections cover MDR with Sophos EDR and Mimecast, playbooks, vulnerability management, threat hunting and a CTIA certification in progress. Hacker terminal, cyber range, Three.js scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: fixed WebGL stage (presenter, keyboard, shield) behind scrolling glass panels. Dark single-look design by choice. */
+:root{
+  --bg:#030504; --panel:rgba(4,8,6,.8); --line:rgba(59,130,255,.28);
+  --fg:#f4f7f5; --mute:#9fb0a6; --cyan:#2dff7a; --threat:#ff3b4e; --ok:#2dff7a; --warn:#4d8dff;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 30% 10%,#0a1a2e 0%,var(--bg) 60%);color:var(--fg);font:400 16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+header.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-left,0px)) 10px;background:linear-gradient(#030504cc,#03050400);font-family:var(--mono);font-size:12px}
+.brand{color:var(--cyan);letter-spacing:.08em;font-weight:700}
+.hint{color:var(--mute)} .hint kbd{border:1px solid var(--line);border-bottom-width:3px;padding:0 6px;border-radius:3px;color:var(--fg)}
+main{position:relative;z-index:5;max-width:1240px;margin:0 auto}
+section{padding-block:20vh 6vh}
+section:first-child{padding-top:15vh}
+.col{width:min(580px,100%);margin-left:auto}
+.col.wide{width:min(780px,100%)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.5rem 1.6rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 .6rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .8rem;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.6rem)} h2{font-size:clamp(1.6rem,3vw,2.2rem)} h3{font-size:1.05rem}
+p{margin:0 0 .9rem;color:var(--fg)} .mute{color:var(--mute)}
+.role{font:500 14px var(--mono);color:var(--cyan);margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 0;padding:0;list-style:none}
+.chips li{font:500 12px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:3px;color:var(--fg);background:#0a141f99}
+.chips li.hot{border-color:#2dff7a88;color:var(--cyan)}
+.id{display:flex;gap:16px;align-items:center;margin-bottom:1.1rem}
+.id img{width:84px;height:84px;border-radius:4px;object-fit:cover;border:1px solid var(--cyan);box-shadow:0 0 18px #2dff7a44}
+.id .meta{font:12px/1.5 var(--mono);color:var(--mute)} .id .meta b{color:var(--ok);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1.2rem}
+.stat{border:1px solid var(--line);padding:.7rem .9rem;border-radius:4px;background:#08111caa}
+.stat b{display:block;font:700 1.6rem var(--display);color:var(--cyan);font-variant-numeric:tabular-nums}
+.stat span{font:12px var(--mono);color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.3rem}
+.btn{font:700 13px var(--mono);letter-spacing:.06em;text-decoration:none;color:#031018;background:var(--cyan);padding:.7rem 1.1rem;border-radius:3px;border:0;cursor:pointer;box-shadow:0 4px 0 #12803d;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #12803d} .btn:active{transform:translateY(4px);box-shadow:0 0 0 #12803d}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan);box-shadow:0 4px 0 #0b4a24}
+a:focus-visible,button:focus-visible,.key:focus-visible{outline:2px solid var(--warn);outline-offset:3px}
+/* keycaps */
+.group{margin-top:1.1rem}.group h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 .5rem}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{font:500 13px var(--mono);color:var(--fg);padding:.5rem .8rem;border-radius:4px;background:linear-gradient(#17263a,#101c2c);border:1px solid #2a4560;border-bottom:4px solid #0a121d;
+  transition:transform .08s,border-bottom-width .08s,color .15s,box-shadow .15s;cursor:default;user-select:none}
+.key:hover,.key.down{transform:translateY(3px);border-bottom-width:1px;color:var(--cyan);box-shadow:0 0 14px #2dff7a44}
+/* timeline */
+.tl{border-left:1px dashed var(--line);margin:0 0 0 6px;padding:0 0 0 1.4rem;display:grid;gap:1.6rem}
+.tl article{position:relative}
+.tl article::before{content:"";position:absolute;left:calc(-1.4rem - 5px);top:.55rem;width:9px;height:9px;background:var(--bg);border:2px solid var(--cyan);border-radius:50%}
+.tl article.now::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 10px var(--ok)}
+.tl .when{font:500 12px var(--mono);color:var(--mute);margin:0}
+.tl ul,.plays ul{margin:.4rem 0 0;padding-left:1.1rem} .tl li,.plays li{margin-bottom:.3rem;color:var(--fg)}
+.tl .org{color:var(--mute);font-weight:400}
+/* MDR pipeline */
+.pipe{display:grid;gap:8px;margin:1.1rem 0 0;padding:0;list-style:none;counter-reset:s}
+.pipe li{border:1px solid var(--line);background:#08111caa;border-radius:4px;padding:.7rem .9rem;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;position:relative}
+.pipe li::before{counter-increment:s;content:counter(s);grid-row:span 2;font:700 1.2rem var(--mono);color:var(--cyan);align-self:center}
+.pipe b{font-family:var(--display)} .pipe span{font-size:14px;color:var(--mute)}
+.pipe li.scan::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+/* playbooks */
+.plays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plays article{border:1px solid var(--line);background:#08111ccc;border-radius:4px;padding:1rem;min-width:0}
+.plays .tag{font:500 11px var(--mono);color:var(--threat);letter-spacing:.08em}
+.plays .tool{font:11px var(--mono);color:var(--mute);margin:0 0 .4rem}
+.plays ul{font-size:14px}
+/* CTIA */
+.life{display:flex;flex-wrap:wrap;gap:6px;margin:.8rem 0 0;padding:0;list-style:none;counter-reset:l}
+.life li{font:12px var(--mono);border:1px solid var(--line);padding:3px 9px;border-radius:3px;color:var(--mute)}
+.life li:first-child,.life li:nth-child(2){color:var(--cyan);border-color:#2dff7a77}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--warn);border:1px solid #4d8dff77;padding:3px 10px;border-radius:3px;margin-bottom:.8rem}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--warn);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.mail{font:500 14px var(--mono);color:var(--cyan);word-break:break-all}
+/* presenter bubble */
+#bubble{position:fixed;z-index:15;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 56px);width:min(360px,calc(100vw - 32px));
+  background:#030a06cc;border:1px solid var(--cyan);border-radius:6px 6px 6px 0;padding:.75rem .95rem;font:13px/1.55 var(--mono);color:var(--fg);box-shadow:0 0 24px #2dff7a30;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#bubble .who{display:block;color:var(--cyan);font-size:11px;letter-spacing:.14em;margin-bottom:2px}
+#bubble .cur{display:inline-block;width:7px;height:13px;background:var(--cyan);vertical-align:-2px;animation:pulse 1s infinite}
+/* threat feed */
+#feed{position:fixed;z-index:15;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:min(380px,calc(100vw - 24px));
+  background:#030504e0;border:1px solid var(--line);border-radius:6px;font:11px/1.5 var(--mono);padding:.6rem .8rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#feed .hd{display:flex;justify-content:space-between;gap:8px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px;letter-spacing:.08em}
+#feed .hd b{color:var(--threat)}
+#log{height:4.5em;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log .ok{color:var(--ok)} #log .warn{color:var(--warn)} #log .t{color:var(--threat)}
+#score{display:flex;gap:12px;margin-top:4px;color:var(--mute)} #score b{color:var(--fg);font-variant-numeric:tabular-nums}
+footer{font:12px var(--mono);color:var(--mute);padding:3rem 0 5rem}
+@media (max-width:860px){
+  section{padding-block:40vh 4vh} section:first-child{padding-top:38vh}
+  .col,.col.wide{margin-left:0;width:100%}
+  .plays{grid-template-columns:1fr}
+  #feed{left:auto;right:max(12px,env(safe-area-inset-right,0px));width:min(340px,calc(100vw - 24px));padding:.4rem .6rem} #log{height:3.1em}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="top"><span class="brand">&gt; LOKESH.SOC</span><span class="hint">type on your keyboard <kbd>any key</kbd> to fire the 3D keys</span></header>
+
+<div id="bubble" role="status" aria-live="polite"><span class="who">LOKESH // PRESENTING</span><span id="say"></span><span class="cur"></span></div>
+<div id="feed" aria-label="Simulated threat feed"><div class="hd"><span>SIMULATED THREAT FEED</span><b id="live">● LIVE</b></div><div id="log"></div>
+  <div id="score"><span>blocked <b id="nb">0</b></span><span>contained <b id="nc">0</b></span><span>escalated <b id="ne">0</b></span></div></div>
+
+<main>
+<section id="hero" data-say="Hi, I'm Lokesh. I run a 24/7 SOC team and I'm going to walk you through what we built. Hit any key, the keyboard is live." data-pose="0">
+  <div class="col panel">
+    <div class="id"><img alt="Portrait of Lokesh" src="data:image/jpeg;base64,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"><div class="meta">OPERATOR ID<br><b>● ON SHIFT 24/7</b><br>SOC · MDR · Threat hunting</div></div>
+    <p class="eyebrow">Security operations portfolio</p>
+    <h1 id="name">Lokesh Kasaraboina</h1>
+    <p class="role">SOC Analyst &amp; Team Lead · MDR · Threat Hunter</p>
+    <p>I build and run managed detection and response with my team on Sophos EDR and Mimecast. I lead 5 analysts across round-the-clock shifts, close critical incidents and vulnerabilities, and report to clients.</p>
+    <ul class="chips"><li class="hot">Leading 5 analysts</li><li class="hot">24/7 shifts</li><li class="hot">CTIA in progress</li><li>Sophos EDR</li><li>Mimecast</li><li>Wazuh</li><li>Splunk</li></ul>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>analysts led</span></div>
+      <div class="stat"><b>24/7</b><span>shift coverage</span></div>
+      <div class="stat"><b>500+</b><span>endpoints monitored (Wazuh, 5 clients)</span></div>
+      <div class="stat"><b>3 yrs</b><span>in cybersecurity</span></div>
+    </div>
+    <div class="cta"><a class="btn" href="#missions">VIEW MISSIONS</a><a class="btn ghost" href="#playbooks">PLAYBOOKS</a></div>
+  </div>
+</section>
+
+<section id="arsenal" data-say="These are my keys. Hover them. Detection on Sophos EDR and Wazuh, mail defence on Mimecast, scanning with Nessus, and hunts mapped to MITRE ATT&amp;CK." data-pose="1">
+  <div class="col panel">
+    <p class="eyebrow">Arsenal</p><h2>Tools I work with every shift</h2>
+    <div class="group"><h3>Detect &amp; respond</h3><div class="keys"><span class="key" tabindex="0">Sophos EDR</span><span class="key" tabindex="0">Wazuh SIEM</span><span class="key" tabindex="0">Splunk</span><span class="key" tabindex="0">Shuffle SOAR</span><span class="key" tabindex="0">osTicket</span></div></div>
+    <div class="group"><h3>Email &amp; network</h3><div class="keys"><span class="key" tabindex="0">Mimecast</span><span class="key" tabindex="0">Microsoft 365</span><span class="key" tabindex="0">FortiGate</span><span class="key" tabindex="0">Sophos Firewall</span></div></div>
+    <div class="group"><h3>Vulnerability &amp; hunting</h3><div class="keys"><span class="key" tabindex="0">Nessus</span><span class="key" tabindex="0">Nmap</span><span class="key" tabindex="0">Wireshark</span><span class="key" tabindex="0">MITRE ATT&amp;CK</span><span class="key" tabindex="0">Threat hunting</span><span class="key" tabindex="0">Log analysis</span></div></div>
+    <div class="group"><h3>Analysis &amp; frameworks</h3><div class="keys"><span class="key" tabindex="0">VirusTotal</span><span class="key" tabindex="0">ANY.RUN</span><span class="key" tabindex="0">NIST</span><span class="key" tabindex="0">OWASP Top 10</span><span class="key" tabindex="0">Kali Linux</span></div></div>
+  </div>
+</section>
+
+<section id="missions" data-say="Missions. Right now I'm leading the team and shipping our MDR service. Earlier I ran Wazuh for five clients and did pentesting." data-pose="2">
+  <div class="col wide panel">
+    <p class="eyebrow">Missions</p><h2>Where I've done the work</h2>
+    <div class="tl">
+      <article class="now"><p class="when">CURRENT · 24/7 SHIFTS</p><h3>SOC Analyst &amp; Team Lead <span class="org">· Borderless CS</span></h3>
+        <ul>
+          <li>Built the MDR service with the team on Sophos EDR and Mimecast email security.</li>
+          <li>Lead 5 analysts, covering round-the-clock shifts.</li>
+          <li>Contribute to vulnerability management and threat hunting.</li>
+          <li>Wrote the latest playbooks and SOPs for each tool.</li>
+          <li>Report to clients and close critical incidents and vulnerabilities.</li>
+          <li>Build custom Wazuh rules and decoders, correlating FortiGate, Microsoft 365 and Windows logs.</li>
+        </ul></article>
+      <article><p class="when">PREVIOUSLY</p><h3>Cyber Security Consultant <span class="org">· RHYM Technologies</span></h3>
+        <ul><li>Ran Wazuh SIEM for 5 clients and 500+ endpoints.</li><li>Triaged about 17 alerts a day with root-cause analysis.</li><li>Investigated phishing with VirusTotal and ANY.RUN, and wrote incident playbooks and SOPs.</li></ul></article>
+      <article><p class="when">PREVIOUSLY</p><h3>Cyber Security Engineer <span class="org">· Junosys Networks</span></h3>
+        <ul><li>Deployed a multi-node Wazuh SIEM across servers, Sophos and FortiGate firewalls and endpoints.</li><li>Integrated Shuffle (SOAR) and osTicket to speed up response.</li></ul></article>
+      <article><p class="when">PREVIOUSLY</p><h3>Penetration Tester <span class="org">· Narayana Technologies</span></h3>
+        <ul><li>Network and web VAPT aligned to OWASP Top 10 with Nessus, Nmap and Kali, with remediation reports.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="mdr" data-say="This is the shield. Telemetry flows in, we detect, triage, hunt, respond and report. Watch the attacks hit the dome: red is incoming, green is blocked." data-pose="3">
+  <div class="col panel">
+    <p class="eyebrow">Featured build</p><h2>Managed detection and response</h2>
+    <p>The MDR service my team built and runs. Sophos EDR watches the endpoints, Mimecast watches the inbox, and analysts work the alerts around the clock.</p>
+    <ol class="pipe" id="pipe">
+      <li><b>Ingest</b><span>Sophos EDR, Mimecast, FortiGate, Microsoft 365 and Wazuh telemetry in one place.</span></li>
+      <li><b>Detect</b><span>Tuned rules mapped to MITRE ATT&amp;CK, with false positives trimmed.</span></li>
+      <li><b>Triage</b><span>Severity, scope and owner set within the shift, using SOP checklists.</span></li>
+      <li><b>Hunt</b><span>Hypothesis-driven threat hunts across endpoints, mail and identity.</span></li>
+      <li><b>Respond</b><span>Isolate hosts, quarantine mail, lock accounts, run the playbook.</span></li>
+      <li><b>Report</b><span>Client incident reports, and critical vulnerabilities tracked to closure.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="playbooks" data-say="Latest playbooks. Each one is a short SOP the whole shift can follow, so a 3 a.m. alert gets the same quality as a 3 p.m. one." data-pose="4">
+  <div class="col wide panel">
+    <p class="eyebrow">Playbooks &amp; SOPs</p><h2>What the shift runs from</h2>
+    <div class="plays">
+      <article><span class="tag">T1566 · PHISHING</span><h3>Phishing triage</h3><p class="tool">Mimecast · M365</p><ul><li>Pull headers, URLs and attachments; detonate in a sandbox.</li><li>Quarantine and remove from all inboxes.</li><li>Block indicators and notify the user.</li></ul></article>
+      <article><span class="tag">T1486 · RANSOMWARE</span><h3>Ransomware containment</h3><p class="tool">Sophos EDR</p><ul><li>Isolate the host and kill the process tree.</li><li>Scope spread, check shares and backups.</li><li>Escalate to the client and run recovery steps.</li></ul></article>
+      <article><span class="tag">T1059.001 · EXECUTION</span><h3>Suspicious PowerShell</h3><p class="tool">Sophos EDR · Wazuh</p><ul><li>Decode the command line, trace parent process.</li><li>Check for download cradles and persistence.</li><li>Contain, then hunt for the same pattern fleet-wide.</li></ul></article>
+      <article><span class="tag">T1078 · IDENTITY</span><h3>Compromised account</h3><p class="tool">Microsoft 365</p><ul><li>Review sign-ins, MFA changes and inbox rules.</li><li>Revoke sessions, reset credentials.</li><li>Check mail forwarding and data access.</li></ul></article>
+      <article><span class="tag">VULNERABILITY MGMT</span><h3>Critical vulnerability response</h3><p class="tool">Nessus</p><ul><li>Rank by exposure and known exploitation.</li><li>Open tickets with owner and SLA.</li><li>Rescan to confirm closure, then report.</li></ul></article>
+      <article><span class="tag">T1053 / T1021 · HUNT</span><h3>Persistence &amp; lateral movement hunt</h3><p class="tool">Wazuh · Splunk · EDR</p><ul><li>Form a hypothesis from fresh threat intel.</li><li>Query scheduled tasks, services, SMB and RDP logs.</li><li>Turn findings into new detections.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="cert" data-say="I'm currently working toward the CTIA, EC-Council's threat intelligence analyst certification. It feeds directly into how we hunt." data-pose="5">
+  <div class="col panel">
+    <p class="eyebrow">Learning</p><h2>Certified Threat Intelligence Analyst (CTIA)</h2>
+    <span class="status"><i></i>IN PROGRESS · EC-Council</span>
+    <p>Studying the full threat intelligence lifecycle so hunts start from real adversary behaviour: enriching indicators, mapping them to ATT&amp;CK, and turning them into detections.</p>
+    <ul class="life"><li>Planning</li><li>Collection</li><li>Processing</li><li>Analysis</li><li>Dissemination</li><li>Feedback</li></ul>
+  </div>
+</section>
+
+<section id="contact" data-say="That's the tour. If you need a SOC lead who builds MDR and keeps shifts running, let's talk." data-pose="6">
+  <div class="col panel">
+    <p class="eyebrow">Contact</p><h2>Open to SOC lead and MDR roles</h2>
+    <p>Reach me on LinkedIn. I answer messages about SOC, MDR, threat hunting and vulnerability management.</p>
+    <div class="cta" id="links"></div>
+    <p class="mail" id="mail" hidden></p>
+  </div>
+  <footer>The attack feed and counters are a visual simulation, not live client data.</footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CONFIG={linkedin:"",email:""}; // add your links here
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+/* contact */
+const links=$('#links');
+if(CONFIG.linkedin){links.insertAdjacentHTML('beforeend','<a class="btn" target="_blank" rel="noopener" href="'+CONFIG.linkedin+'">LINKEDIN</a>')}
+if(CONFIG.email){const m=$('#mail');m.hidden=false;m.textContent=CONFIG.email}
+if(!CONFIG.linkedin&&!CONFIG.email){links.insertAdjacentHTML('beforeend','<a class="btn ghost" href="#hero">BACK TO TOP</a>')}
+
+/* presenter speech */
+const say=$('#say');let typeTimer=null;
+function speak(t){clearInterval(typeTimer);const txt=t.replace(/&amp;/g,'&');say.textContent='';let i=0;
+  if(reduce){say.textContent=txt;return}
+  typeTimer=setInterval(()=>{say.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typeTimer)},22)}
+
+/* threat feed */
+const EV=[['T1566.001','Phishing email','Mimecast','quarantined','ok'],['T1059.001','Encoded PowerShell','Sophos EDR','host isolated','ok'],['T1486','Ransomware behaviour','Sophos EDR','process killed','ok'],['T1110','Brute-force sign-in','M365 logs','account locked','ok'],['T1190','Web app exploit attempt','FortiGate','IPS blocked','ok'],['T1078','Impossible-travel login','M365','escalated to L2','warn'],['T1021','Lateral movement (SMB)','Wazuh','alert raised, hunting','warn'],['KEV','Critical vuln on exposed host','Nessus','ticket + SLA set','warn']];
+const cnt={ok:0,contained:0,warn:0};const logEl=$('#log');
+function logEvent(e){const d=document.createElement('div');d.className=e[4];
+  const ts=new Date().toTimeString().slice(0,8);
+  d.textContent='['+ts+'] '+e[0]+' '+e[1]+' → '+e[2]+': '+e[3];
+  logEl.appendChild(d);while(logEl.children.length>6)logEl.firstChild.remove();
+  if(e[4]==='ok'){cnt.ok++;$('#nb').textContent=cnt.ok}else{cnt.warn++;$('#ne').textContent=cnt.warn}
+  if(e[3].match(/isolated|killed/)){cnt.contained++;$('#nc').textContent=cnt.contained}}
+
+/* 3D */
+let renderer;const canvas=$('#stage');
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){renderer=null;canvas.style.display='none'}
+const poses=[[0,3.4,13,0,2.4,0],[-1,3.4,12,.5,1.4,2.5],[0,3.8,13.5,-.5,3,-2],[-1,4,13.5,-1,3,-5],[-2,3.4,13.5,-1,3,-1],[-3.5,3.4,10.5,-3.4,3,0],[-1,3.4,13.5,-.5,2.5,0]];
+const state={pose:0,mx:0,my:0,pressed:{}};
+document.querySelectorAll('section').forEach(s=>{
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0){state.pose=+s.dataset.pose;if(speakKey!==s.id){speakKey=s.id;speak(s.dataset.say)}}}),{rootMargin:'-45% 0px -45% 0px'}).observe(s)});
+let speakKey='';speak(document.getElementById('hero').dataset.say);speakKey='hero';
+addEventListener('pointermove',e=>{state.mx=e.clientX/innerWidth*2-1;state.my=e.clientY/innerHeight*2-1});
+
+if(!renderer){setInterval(()=>logEvent(EV[Math.random()*EV.length|0]),2600);return}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x030504,18,55);
+const cam=new THREE.PerspectiveCamera(48,1,.1,120);
+scene.add(new THREE.AmbientLight(0xa8c0ff,.55));
+const hemi=new THREE.HemisphereLight(0x4d8dff,0x0a0a14,.5);scene.add(hemi);
+const pl1=new THREE.PointLight(0x2dff7a,1.1,40);pl1.position.set(0,7,8);scene.add(pl1);
+const pl2=new THREE.PointLight(0xff3b4e,.9,30);pl2.position.set(-9,4,-6);scene.add(pl2);
+const pl3=new THREE.PointLight(0x4d8dff,1.2,20);pl3.position.set(3,4,-1);scene.add(pl3);
+const grid=new THREE.GridHelper(80,80,0x2a5fd0,0x0f1f40);grid.material.transparent=true;grid.material.opacity=.55;scene.add(grid);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:0x030504,transparent:true,opacity:.7}));floor.rotation.x=-Math.PI/2;floor.position.y=-.01;scene.add(floor);
+
+/* holo screen */
+const sc=document.createElement('canvas');sc.width=1024;sc.height=576;const sx=sc.getContext('2d');
+const tex=new THREE.CanvasTexture(sc);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(7.6,4.275),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.95}));
+screen.position.set(2.4,3.7,-2.8);screen.rotation.y=-.22;scene.add(screen);
+const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(7.8,4.45,.12)),new THREE.LineBasicMaterial({color:0x2dff7a}));frame.position.copy(screen.position);frame.rotation.copy(screen.rotation);scene.add(frame);
+const titles={hero:'SOC // OPERATOR ONLINE',arsenal:'ARSENAL // DETECT · RESPOND',missions:'MISSIONS // TIMELINE',mdr:'MDR // SHIELD ACTIVE',playbooks:'PLAYBOOKS // SOPs',cert:'CTIA // IN PROGRESS',contact:'CHANNEL OPEN'};
+const lines={hero:['Sophos EDR · Mimecast','24/7 shifts · team of 5','Critical incidents closed'],arsenal:['EDR  SIEM  SOAR','Mail  Network  Vuln','Hunt  Analyse'],missions:['Borderless CS — lead','RHYM — Wazuh x5 clients','Junosys · Narayana'],mdr:['ingest > detect > triage','hunt > respond > report','clients: reported'],playbooks:['phishing  ransomware','powershell  account','vuln  hunt'],cert:['planning > collection','processing > analysis','dissemination > feedback'],contact:['SOC lead · MDR','threat hunting','vulnerability mgmt']};
+let hist=Array.from({length:60},()=>.4+Math.random()*.2);
+function drawScreen(t){
+  const id=['hero','arsenal','missions','mdr','playbooks','cert','contact'][state.pose]||'hero';
+  sx.clearRect(0,0,1024,576);sx.fillStyle='rgba(3,8,6,.92)';sx.fillRect(0,0,1024,576);
+  sx.strokeStyle='rgba(45,255,122,.12)';sx.lineWidth=1;for(let x=0;x<1024;x+=64){sx.beginPath();sx.moveTo(x,0);sx.lineTo(x,576);sx.stroke()}for(let y=0;y<576;y+=64){sx.beginPath();sx.moveTo(0,y);sx.lineTo(1024,y);sx.stroke()}
+  sx.fillStyle='#2dff7a';sx.font='700 34px JetBrains Mono, monospace';sx.fillText(titles[id],36,64);
+  sx.fillStyle='#8aa0b5';sx.font='22px JetBrains Mono, monospace';lines[id].forEach((l,i)=>sx.fillText('> '+l,36,120+i*34));
+  if(Math.floor(t*2)%2)sx.fillRect(36,120+3*34-18,12,22);
+  if(((t*8)|0)!==hist.last){hist.last=(t*8)|0;hist.push(Math.max(.1,Math.min(.9,hist[hist.length-1]+(Math.random()-.5)*.14)));hist.shift()}
+  sx.strokeStyle='#2dff7a';sx.lineWidth=3;sx.beginPath();hist.forEach((v,i)=>{const x=36+i*(950/59),y=540-v*300;i?sx.lineTo(x,y):sx.moveTo(x,y)});sx.stroke();
+  sx.lineTo(986,540);sx.lineTo(36,540);sx.fillStyle='rgba(45,255,122,.1)';sx.fill();
+  sx.fillStyle='#ff3b4e';sx.font='20px JetBrains Mono, monospace';sx.fillText('threat level '+(40+Math.round(hist[hist.length-1]*50))+'  (simulated)',640,64+0);
+  tex.needsUpdate=true}
+
+/* keyboard */
+const kb=new THREE.Group();const keyMap={};
+const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'],off=[0,.15,.4,.85];
+const keyGeo=new THREE.BoxGeometry(.82,.38,.82);
+rows.forEach((r,ri)=>[...r].forEach((ch,ci)=>{
+  const m=new THREE.MeshStandardMaterial({color:0x0f1a30,emissive:0x2dff7a,emissiveIntensity:.04,roughness:.5,metalness:.3});
+  const k=new THREE.Mesh(keyGeo,m);k.position.set((ci-4.5+off[ri])*.95,0,(ri-1.5)*.95);k.userData={p:0,y:0};
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(keyGeo),new THREE.LineBasicMaterial({color:0x2b5fd0,transparent:true,opacity:.7}));k.add(e);
+  kb.add(k);keyMap[ch]=k}));
+{const m=new THREE.MeshStandardMaterial({color:0x0f1a30,emissive:0x2dff7a,emissiveIntensity:.04,roughness:.5,metalness:.3});
+ const g=new THREE.BoxGeometry(5,.38,.82);const k=new THREE.Mesh(g,m);k.position.set(.2,0,2.4*.95);k.userData={p:0,y:0};
+ k.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x2b5fd0,transparent:true,opacity:.7})));kb.add(k);keyMap[' ']=k}
+const base=new THREE.Mesh(new THREE.BoxGeometry(11.2,.3,5.6),new THREE.MeshStandardMaterial({color:0x0a1420,roughness:.8}));base.position.set(.2,-.3,.95);kb.add(base);
+kb.position.set(2.2,.5,3.6);kb.rotation.set(.1,-.12,0);kb.scale.setScalar(.72);scene.add(kb);
+function pressKey(ch,on){const k=keyMap[ch];if(!k)return;k.userData.p=on?1:0;if(on)k.userData.hold=1}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const c=e.key.length===1?e.key.toUpperCase():'';pressKey(c,true);
+  document.querySelectorAll('.key').forEach(x=>{if(x.textContent[0].toUpperCase()===c){x.classList.add('down');setTimeout(()=>x.classList.remove('down'),160)}})});
+addEventListener('keyup',e=>{pressKey(e.key.length===1?e.key.toUpperCase():'',false)});
+const word='INCIDENT RESPONSE THREAT HUNT ISOLATE TRIAGE PLAYBOOK';let wi=0,lastType=0;
+
+/* presenter */
+const P=new THREE.Group();
+const hoodie=new THREE.MeshStandardMaterial({color:0x1d3f9e,roughness:.7}),skin=new THREE.MeshStandardMaterial({color:0xb87a52,emissive:0x4a2410,emissiveIntensity:.8,roughness:.7}),dark=new THREE.MeshStandardMaterial({color:0x0b0f16,roughness:.6}),jeans=new THREE.MeshStandardMaterial({color:0x1a2230,roughness:.8});
+const rim=new THREE.LineBasicMaterial({color:0x2dff7a,transparent:true,opacity:.55});
+function box(w,h,d,mat,x,y,z,par){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);par.add(m);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),rim));return m}
+box(.55,1.6,.6,jeans,-.3,.8,0,P);box(.55,1.6,.6,jeans,.3,.8,0,P);
+box(1.5,1.7,.85,hoodie,0,2.45,0,P);
+const head=new THREE.Group();head.position.set(0,3.65,0);P.add(head);
+const hd=new THREE.Mesh(new THREE.SphereGeometry(.52,24,18),skin);head.add(hd);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.55,24,12,0,Math.PI*2,0,Math.PI*.5),dark);hair.position.y=.06;hair.rotation.x=-.25;head.add(hair);
+const beard=new THREE.Mesh(new THREE.SphereGeometry(.5,20,12,0,Math.PI*2,Math.PI*.55,Math.PI*.4),dark);beard.position.set(0,-.02,.08);head.add(beard);
+const hs=new THREE.Mesh(new THREE.TorusGeometry(.58,.05,8,24,Math.PI),new THREE.MeshStandardMaterial({color:0x2dff7a,emissive:0x2dff7a,emissiveIntensity:.8}));hs.position.y=.05;head.add(hs);
+const mic=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.4),new THREE.MeshStandardMaterial({color:0x2dff7a,emissive:0x2dff7a}));mic.position.set(.5,-.2,.25);mic.rotation.y=.6;head.add(mic);
+[-.18,.18].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),new THREE.MeshBasicMaterial({color:0x020402}));e.position.set(x,.05,.48);head.add(e)});
+function arm(x){const g=new THREE.Group();g.position.set(x,3.1,0);box(.4,1.5,.45,hoodie,0,-.7,0,g);box(.3,.3,.3,skin,0,-1.55,0,g);P.add(g);return g}
+const armR=arm(.95),armL=arm(-.95);
+P.position.set(-3.8,0,.6);P.rotation.y=.55;P.scale.setScalar(1.05);scene.add(P);
+const dais=new THREE.Mesh(new THREE.CylinderGeometry(2,2.2,.15,32),new THREE.MeshStandardMaterial({color:0x07140e,emissive:0x2dff7a,emissiveIntensity:.15}));dais.position.set(-3.8,.05,.6);scene.add(dais);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.03,8,48),new THREE.MeshBasicMaterial({color:0x2dff7a}));ring.rotation.x=Math.PI/2;ring.position.set(-3.8,.14,.6);scene.add(ring);
+
+/* shield + attacks */
+const CORE=new THREE.Vector3(1.5,3,-8);const R=3.6;
+const core=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x0b2a18,emissive:0x2dff7a,emissiveIntensity:.8,wireframe:false,roughness:.3}));core.position.copy(CORE);scene.add(core);
+const dome=new THREE.Mesh(new THREE.IcosahedronGeometry(R,2),new THREE.MeshBasicMaterial({color:0x3b82ff,wireframe:true,transparent:true,opacity:.2}));dome.position.copy(CORE);scene.add(dome);
+const flashes=[];
+function flash(pos,col){const m=new THREE.Mesh(new THREE.RingGeometry(.2,.28,24),new THREE.MeshBasicMaterial({color:col,transparent:true,side:THREE.DoubleSide}));m.position.copy(pos);m.lookAt(CORE);m.userData.t=0;scene.add(m);flashes.push(m)}
+const atk=[];const MAX=reduce?5:16;
+function spawn(){const a=Math.random()*Math.PI*2,e=(Math.random()-.3)*1.2,d=34;
+  const from=new THREE.Vector3(CORE.x+Math.cos(a)*d,Math.max(1,CORE.y+Math.sin(e)*d*.6),CORE.z+Math.sin(a)*d*.5-6);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.16,8,8),new THREE.MeshBasicMaterial({color:0xff3b4e}));head.position.copy(from);
+  const lg=new THREE.BufferGeometry().setFromPoints([from.clone(),from.clone()]);const line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xff3b4e,transparent:true,opacity:.7}));
+  scene.add(head,line);atk.push({head,line,from,speed:9+Math.random()*7,ev:EV[Math.random()*EV.length|0]})}
+let lastSpawn=0;
+
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const wide=w/h>1.15&&w>860;cam.fov=wide?48:62;cam.updateProjectionMatrix();
+  if(wide)cam.setViewOffset(w,h,w*.16,0,w,h);else cam.setViewOffset(w,h,0,h*.24,w,h)}
+addEventListener('resize',size);size();
+
+const look=new THREE.Vector3(0,2.4,0);const cur=new THREE.Vector3(...poses[0].slice(0,3));const curL=new THREE.Vector3(...poses[0].slice(3));
+const clock=new THREE.Clock();let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden});
+function loop(){requestAnimationFrame(loop);if(!vis)return;
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  const p=poses[state.pose]||poses[0];const k=reduce?1:1-Math.pow(.02,dt);
+  cur.lerp(new THREE.Vector3(p[0]+state.mx*.8,p[1]-state.my*.4,p[2]+(innerWidth/innerHeight<.9?5:0)),k);curL.lerp(new THREE.Vector3(p[3],p[4],p[5]),k);
+  cam.position.copy(cur);cam.lookAt(curL);
+  /* presenter */
+  head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,-.5+state.mx*.5,.06);head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,state.my*.2,.06);
+  P.position.y=Math.sin(t*1.6)*.03;
+  armR.rotation.z=1.25+Math.sin(t*1.8)*.12;armR.rotation.x=Math.sin(t*.9)*.15;armL.rotation.z=-.15+Math.sin(t*1.3)*.04;
+  if(!reduce){ring.rotation.z=t*.4;core.rotation.y=t*.8;core.rotation.x=t*.4;dome.rotation.y=t*.1}
+  /* auto typing */
+  if(!reduce&&t-lastType>.16){lastType=t;const ch=word[wi++%word.length];if(keyMap[ch]){keyMap[ch].userData.p=1;keyMap[ch].userData.auto=t}}
+  for(const ch in keyMap){const kk=keyMap[ch],u=kk.userData;
+    if(u.auto&&t-u.auto>.12){u.auto=0;u.p=0}
+    u.y+=((u.p?-.16:0)-u.y)*Math.min(1,dt*22);kk.position.y=u.y;
+    const tgt=u.p?1.6:.05;kk.material.emissiveIntensity+=(tgt-kk.material.emissiveIntensity)*Math.min(1,dt*14)}
+  /* attacks */
+  if(t-lastSpawn>(reduce?3:.9)&&atk.length<MAX){lastSpawn=t;spawn()}
+  for(let i=atk.length-1;i>=0;i--){const a=atk[i];const dir=CORE.clone().sub(a.head.position);const dist=dir.length();
+    if(dist<R+.1){const ok=a.ev[4]==='ok';flash(a.head.position,ok?0x2dff7a:0x4d8dff);logEvent(a.ev);scene.remove(a.head,a.line);a.head.geometry.dispose();a.line.geometry.dispose();atk.splice(i,1);continue}
+    a.head.position.addScaledVector(dir.normalize(),a.speed*dt);
+    const tail=a.head.position.clone().sub(dir.multiplyScalar(-1).multiplyScalar(0)).addScaledVector(CORE.clone().sub(a.head.position).normalize(),-3.2);
+    const pa=a.line.geometry.attributes.position;pa.setXYZ(0,tail.x,tail.y,tail.z);pa.setXYZ(1,a.head.position.x,a.head.position.y,a.head.position.z);pa.needsUpdate=true}
+  for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.userData.t+=dt;const s=1+f.userData.t*7;f.scale.setScalar(s);f.material.opacity=Math.max(0,1-f.userData.t*1.6);if(f.userData.t>.65){scene.remove(f);f.geometry.dispose();f.material.dispose();flashes.splice(i,1)}}
+  dome.material.opacity=.18+Math.sin(t*2)*.04;
+  if(((t*15)|0)!==loop.l){loop.l=(t*15)|0;drawScreen(t)}
+  renderer.render(scene,cam)}
+loop();
+})();
+</script>
+
+</body></html>
